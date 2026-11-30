@@ -67,3 +67,17 @@ export const IMPORT_TYPES = [
   { key: 'accounts', label: 'Account report', fields: ACCOUNT_IMPORT_FIELDS, matchKey: 'account_number', enabled: true },
   { key: 'orders', label: 'Order history report (Phase 2)', fields: [], matchKey: 'account_number', enabled: false },
 ];
+
+// My Week task types: soft chip colors (bg, ink).
+export const TASK_TYPES = [
+  { value: 'visit', label: 'Studio visit', bg: '#f6dbe3', ink: '#8a2846' },
+  { value: 'call', label: 'Call', bg: '#dbe7f6', ink: '#1e4f8a' },
+  { value: 'zoom', label: 'Zoom', bg: '#d9efed', ink: '#16615a' },
+  { value: 'email', label: 'Email', bg: '#e4e2f7', ink: '#4a3d99' },
+  { value: 'follow_up', label: 'Follow-up', bg: '#fde6cf', ink: '#9a4d08' },
+  { value: 'line_sheet', label: 'Line sheet', bg: '#f7efc4', ink: '#7a6208' },
+  { value: 'admin', label: 'Admin', bg: '#ecebe6', ink: '#4b4a44' },
+  { value: 'personal', label: 'Personal', bg: '#dff1e2', ink: '#24683a' },
+  { value: 'todo', label: 'To-do', bg: '#ecebe6', ink: '#3a3f47' },
+];
+export const taskType = (v) => TASK_TYPES.find((t) => t.value === v) || TASK_TYPES[TASK_TYPES.length - 1];

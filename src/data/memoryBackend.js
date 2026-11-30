@@ -45,7 +45,8 @@ const TEST_GEOCODES = {
 };
 
 export function createMemoryBackend() {
-  let db = load() || { user: null, accounts: [], prospects: [], activities: [], contacts: [], import_batches: [] };
+  let db = load() || { user: null, accounts: [], prospects: [], activities: [], contacts: [], import_batches: [], tasks: [], routine_blocks: [] };
+  db.tasks ||= []; db.routine_blocks ||= [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
   const listeners = new Set();
   const uid = () => db.user?.id;
@@ -138,6 +139,18 @@ export function createMemoryBackend() {
       listFor: async ({ accountId, prospectId }) => clone(mine('contacts').filter((c) => (accountId ? c.account_id === accountId : c.prospect_id === prospectId))),
       create: async (d) => insert('contacts', d),
       remove: async (id) => { db.contacts = db.contacts.filter((a) => a.id !== id); save(); },
+    },
+    tasks: {
+      list: async () => clone(mine('tasks')),
+      create: async (d) => insert('tasks', { done: false, type: 'todo', is_key_date: false, ...d }),
+      update: async (id, p) => update('tasks', id, { ...p, updated_at: now() }),
+      remove: async (id) => { db.tasks = db.tasks.filter((t) => t.id !== id); save(); },
+    },
+    routine: {
+      list: async () => clone(mine('routine_blocks').sort((a, b) => a.position - b.position)),
+      create: async (d) => insert('routine_blocks', { position: 0, ...d }),
+      update: async (id, p) => update('routine_blocks', id, p),
+      remove: async (id) => { db.routine_blocks = db.routine_blocks.filter((t) => t.id !== id); save(); },
     },
     imports: {
       // Mirrors public.import_accounts(): blanks never overwrite, number never changes.

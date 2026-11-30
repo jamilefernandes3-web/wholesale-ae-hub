@@ -6,6 +6,7 @@ import { Icon } from './ui.jsx';
 
 const NAV = [
   ['/', 'Dashboard', 'dash'],
+  ['/week', 'My Week', 'cal'],
   ['/map', 'Territory Map', 'map'],
   ['/accounts', 'My Accounts', 'acc'],
   ['/prospects', 'Prospects', 'pros'],

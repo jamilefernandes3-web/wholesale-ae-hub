@@ -49,6 +49,7 @@ export const Icon = ({ name }) => {
     imp: 'M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3',
     plus: 'M12 5v14M5 12h14',
     menu: 'M3 6h18M3 12h18M3 18h18',
+    cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   }[name];
   return <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={p} /></svg>;
 };

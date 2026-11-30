@@ -63,6 +63,18 @@ export function createSupabaseBackend(url, key) {
       create: async (d) => unwrap(await table('contacts').insert(d).select().single()),
       remove: async (id) => unwrap(await table('contacts').delete().eq('id', id)),
     },
+    tasks: {
+      list: async () => unwrap(await table('tasks').select('*').order('task_date', { nullsFirst: false }).order('created_at')),
+      create: async (d) => unwrap(await table('tasks').insert(d).select().single()),
+      update: async (id, p) => unwrap(await table('tasks').update(p).eq('id', id).select().single()),
+      remove: async (id) => unwrap(await table('tasks').delete().eq('id', id)),
+    },
+    routine: {
+      list: async () => unwrap(await table('routine_blocks').select('*').order('position').order('created_at')),
+      create: async (d) => unwrap(await table('routine_blocks').insert(d).select().single()),
+      update: async (id, p) => unwrap(await table('routine_blocks').update(p).eq('id', id).select().single()),
+      remove: async (id) => unwrap(await table('routine_blocks').delete().eq('id', id)),
+    },
     imports: {
       runAccounts: async ({ rows, fileName, mapping, totalRows, errors }) =>
         unwrap(await sb.rpc('import_accounts', { p_rows: rows, p_file_name: fileName, p_mapping: mapping, p_total_rows: totalRows, p_errors: errors })),

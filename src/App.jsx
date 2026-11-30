@@ -12,6 +12,7 @@ import Prospects from './pages/Prospects.jsx';
 import ProspectProfile from './pages/ProspectProfile.jsx';
 import ImportPage from './pages/ImportPage.jsx';
 import Settings from './pages/Settings.jsx';
+import MyWeek from './pages/MyWeek.jsx';
 
 export default function App() {
   const [user, setUser] = useState(undefined);
@@ -27,6 +28,7 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Dashboard />} />
+            <Route path="week" element={<MyWeek />} />
             <Route path="map" element={<MapPage />} />
             <Route path="accounts" element={<Accounts />} />
             <Route path="accounts/:id" element={<AccountProfile />} />
