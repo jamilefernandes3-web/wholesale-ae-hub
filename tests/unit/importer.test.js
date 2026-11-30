@@ -61,3 +61,21 @@ describe('normalisation', () => {
     expect(r.warnings.length).toBeGreaterThan(0);
   });
 });
+
+describe('real report formats', () => {
+  it('splits "NAME (number)" into studio name and account number', () => {
+    const r = normalizeAccountRow({ account_number: 'EVERYDAY YOGA (9803076)' });
+    expect(r.data).toMatchObject({ account_number: '9803076', studio_name: 'EVERYDAY YOGA' });
+  });
+  it('keeps a plain account number as-is', () => {
+    expect(normalizeAccountRow({ account_number: 'PDX-77' }).data.account_number).toBe('PDX-77');
+  });
+  it('splits a multi-line address', () => {
+    const r = normalizeAccountRow({ account_number: '1', street: '360 PALLADIO PKWY #405\nFOLSOM, CA 95630\nUnited States', state: 'CA' });
+    expect(r.data).toMatchObject({ street: '360 PALLADIO PKWY #405', city: 'FOLSOM', state: 'CA', zip: '95630', country: 'USA' });
+  });
+  it('splits a one-line address', () => {
+    const r = normalizeAccountRow({ account_number: '1', street: '11420 N VENTURA AVE, STE 112, OJAI, CA 93023, United States' });
+    expect(r.data).toMatchObject({ street: '11420 N VENTURA AVE, STE 112', city: 'OJAI', state: 'CA', zip: '93023' });
+  });
+});

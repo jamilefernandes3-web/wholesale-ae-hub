@@ -91,6 +91,8 @@ export function normalizeAccountRow(raw) {
       out[key] = String(value).trim();
     }
   }
+  splitNameAndNumber(out);
+  splitFullAddress(out);
   if (!out.account_number) errors.push('Missing account number');
   if ((out.latitude == null) !== (out.longitude == null)) {
     warnings.push('Only one of latitude/longitude provided; ignored');
@@ -98,4 +100,27 @@ export function normalizeAccountRow(raw) {
     delete out.longitude;
   }
   return { data: out, warnings, errors };
+}
+
+// "STUDIO NAME (9911338)" in the account column: the number in brackets is the
+// account number and the text before it is the studio name.
+export function splitNameAndNumber(out) {
+  const m = (out.account_number || '').match(/^(.*\S)\s*\((\d{4,})\)\s*$/);
+  if (!m) return;
+  if (!out.studio_name) out.studio_name = m[1].trim();
+  out.account_number = m[2];
+}
+
+// A whole address in the street column, e.g. "1 Main St\nFolsom, CA 95630\nUnited States"
+// or "1 Main St, Folsom, CA 95630, United States". Fills only empty fields.
+export function splitFullAddress(out) {
+  if (!out.street) return;
+  const flat = out.street.replace(/\s*\n\s*/g, ', ').replace(/\s+/g, ' ').trim();
+  const m = flat.match(/^(.*?),\s*([^,]+?),?\s+([A-Za-z]{2})\s+(\d{5}(?:-\d{4})?)(?:,\s*(.+))?$/);
+  if (!m) { out.street = flat; return; }
+  out.street = m[1].trim();
+  if (!out.city) out.city = m[2].trim();
+  if (!out.state) out.state = m[3].toUpperCase();
+  if (!out.zip) out.zip = m[4];
+  if (!out.country && m[5]) out.country = /^united states( of america)?$|^usa?$/i.test(m[5].trim()) ? 'USA' : m[5].trim();
 }

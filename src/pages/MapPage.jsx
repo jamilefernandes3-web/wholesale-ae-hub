@@ -5,7 +5,7 @@ import { useStore } from '../data/store.jsx';
 import { ACCOUNT_STATUSES, PROSPECT_COLOR, statusMeta, outreachLabel } from '../lib/constants.js';
 import { fmtDate, fullAddress } from '../lib/format.js';
 import { uniq } from '../lib/filters.js';
-import { TILE_ATTR, TILE_URL } from '../components/mapTiles.js';
+import { addBaseLayer } from '../components/mapTiles.js';
 
 const US_CENTER = [39.5, -98.35];
 
@@ -34,6 +34,7 @@ export default function MapPage() {
   const [f, setF] = useState({ state: '', city: '', status: '', category: '', prospects: true });
   const [q, setQ] = useState('');
   const fitKey = useRef('');
+  const [tilesFailed, setTilesFailed] = useState(false);
 
   // Unified list of pins.
   const all = useMemo(() => [
@@ -60,7 +61,7 @@ export default function MapPage() {
 
   useEffect(() => {
     const map = L.map(mapEl.current, { preferCanvas: false }).setView(US_CENTER, 4);
-    L.tileLayer(TILE_URL, { attribution: TILE_ATTR, maxZoom: 19 }).addTo(map);
+    addBaseLayer(map, () => setTilesFailed(true));
     layerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
     return () => { map.stop(); map.off(); map.remove(); mapRef.current = null; };
@@ -115,6 +116,7 @@ export default function MapPage() {
         <select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} aria-label="Category"><option value="">All categories</option>{uniq(all.map((p) => p.category)).map((s) => <option key={s}>{s}</option>)}</select>
         <label className="check"><input type="checkbox" checked={f.prospects} onChange={(e) => setF({ ...f, prospects: e.target.checked })} />Show prospects</label>
       </div>
+      {tilesFailed && <div className="note warn">The background map couldn't load on this network (it may be blocked by a firewall or ad blocker). Pins still show at their real positions.</div>}
       <div className="map-wrap">
         <div ref={mapEl} className="map" id="territory-map" />
         <div className="legend">
