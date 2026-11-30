@@ -195,3 +195,5 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   .activity-form input[name=next_step]{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Soften the colorful street map so status pins stand out. */
+.leaflet-tile-pane{filter:grayscale(.85) contrast(.92) brightness(1.04)}
