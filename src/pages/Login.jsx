@@ -15,13 +15,17 @@ export default function Login() {
       if (mode === 'in') await api.auth.signIn(email, password);
       else if (mode === 'up') {
         const r = await api.auth.signUp(email, password);
-        if (r.needsConfirm) setMsg({ ok: true, text: 'Check your email to confirm your address, then sign in.' });
+        if (r.exists) { setMode('in'); setPassword(''); setMsg({ ok: true, text: 'You already have an account. Sign in with your password below.' }); }
+        else if (r.needsConfirm) { setMode('in'); setPassword(''); setMsg({ ok: true, text: 'Account created. Click the link in the confirmation email (if it opens a blank or error page, that is fine), then come back here and sign in.' }); }
       } else {
         await api.auth.resetPassword(email);
         setMsg({ ok: true, text: 'If that email has an account, a reset link is on its way.' });
       }
     } catch (err) {
-      setMsg({ ok: false, text: /restricted|saving new user/i.test(err.message) ? 'This CRM is private. That email is not allowed to create an account.' : err.message });
+      const m = err.message || '';
+      setMsg({ ok: false, text: /restricted|saving new user/i.test(m) ? 'This CRM is private. That email is not allowed to create an account.'
+        : /not confirmed/i.test(m) ? 'Please confirm your email first using the link we sent, then sign in.'
+        : /invalid login/i.test(m) ? 'Email or password is incorrect. Use "Forgot password" if you need a new one.' : m });
     } finally { setBusy(false); }
   }
 

@@ -24,6 +24,8 @@ export function createSupabaseBackend(url, key) {
       async signIn(email, password) { unwrap(await sb.auth.signInWithPassword({ email, password })); },
       async signUp(email, password) {
         const res = unwrap(await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } }));
+        // Supabase answers a sign-up for an existing email with a user that has no identities.
+        if (res.user && Array.isArray(res.user.identities) && res.user.identities.length === 0) return { exists: true };
         return { needsConfirm: !res.session };
       },
       async resetPassword(email) { unwrap(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); },
