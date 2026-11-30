@@ -1,0 +1,7 @@
+Customer #,Account Name,Status,Type,Buyer,Email,Address,City,State,Zip,Last Order
+0012345,Core Pilates SF,Active,Pilates,Ana Ruiz,ana@core.com,1 Dr Carlton B Goodlett Pl,San Francisco,CA,94102,3/14/2026
+88001,Flow Yoga LA,new,Yoga,,,200 N Spring St,Los Angeles,CA,90012,
+88001,,,,,flow@yoga.com,,,,,
+,No Number Studio,Active,Barre,,,,,,,
+1001,,,,,,,,,,2026-11-01
+55555,Nowhere Studio,Inactive,Fitness,,,99999 Imaginary Rd,Faketown,ZZ,00000,
