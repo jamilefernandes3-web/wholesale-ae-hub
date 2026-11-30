@@ -46,10 +46,10 @@ Deno.serve(async (req) => {
   try {
     const a: Addr = await req.json();
     if (!a.street && !a.city && !a.zip) return json({ ok: false, reason: 'No address provided' });
-    const hit = (await census(a)) || (await nominatim(a, true));
+    const hit = (await census(a).catch(() => null)) || (await nominatim(a, true));
     if (hit) return json({ ok: true, ...hit });
     return json({ ok: false, reason: 'Address could not be matched. Check the street, city, state and ZIP.' });
   } catch (e) {
-    return json({ ok: false, reason: 'Geocoding service error: ' + (e as Error).message }, 500);
+    return json({ ok: false, transient: true, reason: 'Geocoding service error: ' + (e as Error).message });
   }
 });

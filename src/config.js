@@ -1,4 +1,4 @@
-// Public Supabase project settings. The publishable key is safe to ship in the
-// browser: all data is protected by Row Level Security and login.
-export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://YOUR-PROJECT.supabase.co';
-export const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || 'YOUR-PUBLISHABLE-KEY';
+// Public Supabase project settings. The publishable key is designed to be
+// shipped in the browser: all data is protected by login + Row Level Security.
+export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://zcdeypsdwcgsrzzxcyaw.supabase.co';
+export const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || 'sb_publishable_-oF6WxEQ8oIdn6mrNUx0JA_ZnOItYJ7';
